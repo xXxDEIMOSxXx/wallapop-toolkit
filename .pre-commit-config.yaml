@@ -1,0 +1,49 @@
+fail_fast: true  # prevent commit even with code 2 (small error/typo)
+
+repos:
+  # Isort
+  - repo: https://github.com/pycqa/isort
+    rev: 8.0.1
+    hooks:
+      - id: isort
+        name: Isort — import check
+        args: [--verbose ]
+
+  # Ruff
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.6
+    hooks:
+      - id: ruff
+        name: Ruff — style and errors check
+        args: [--fix, --verbose]  # without --fix - just show the problems, but not fixed them
+
+  # Ruff format
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.6
+    hooks:
+      - id: ruff-format
+        name: Ruff — formating check
+        args: [--check, --diff, --verbose]
+
+  # Pylint
+  - repo: https://github.com/pycqa/pylint
+    rev: v4.0.5
+    hooks:
+      - id: pylint
+        name: Pylint — deep code analysis
+        entry: poetry run pylint
+        language: system
+        types: [ python ]
+        args: [ --rcfile=pyproject.toml, src/ ]
+
+  # Basic check
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+      - id: check-merge-conflict
+      - id: detect-private-key
